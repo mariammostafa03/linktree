@@ -1,0 +1,75 @@
+{% extends "layout.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <div class="dashboard-header">
+        <h2>Dashboard</h2>
+        <a href="{{ url_for('logout') }}" class="btn">Logout</a>
+    </div>
+
+    <div class="dashboard-container">
+        <div class="card card-form dashboard-form">
+            <h3>Customize Your Profile</h3>
+            <form method="POST" enctype="multipart/form-data">
+                
+                <div class="form-group">
+                    <label for="profile_pic">Profile Picture</label>
+                    {% if profile and profile.profile_pic %}
+                        <img src="{{ url_for('static', filename='uploads/' + profile.profile_pic) }}" alt="Profile Pic" class="profile-pic-preview">
+                    {% endif %}
+                    <input type="file" id="profile_pic" name="profile_pic" accept="image/*">
+                </div>
+
+                <div class="form-group">
+                    <label for="bio">Short Bio</label>
+                    <textarea id="bio" name="bio" rows="3">{{ profile.bio if profile else '' }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="theme_color">Theme Color</label>
+                    <input type="color" id="theme_color" name="theme_color" value="{{ profile.theme_color if profile else '#3498db' }}">
+                </div>
+
+                <hr>
+                <h3>Social Links</h3>
+
+                <div class="form-group">
+                    <label for="linkedin">LinkedIn</label>
+                    <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/..." value="{{ profile.linkedin if profile else '' }}">
+                </div>
+                <div class="form-group">
+                    <label for="facebook">Facebook</label>
+                    <input type="url" id="facebook" name="facebook" placeholder="https://facebook.com/..." value="{{ profile.facebook if profile else '' }}">
+                </div>
+                <div class="form-group">
+                    <label for="instagram">Instagram</label>
+                    <input type="url" id="instagram" name="instagram" placeholder="https://instagram.com/..." value="{{ profile.instagram if profile else '' }}">
+                </div>
+                <div class="form-group">
+                    <label for="tiktok">TikTok</label>
+                    <input type="url" id="tiktok" name="tiktok" placeholder="https://tiktok.com/@..." value="{{ profile.tiktok if profile else '' }}">
+                </div>
+                <div class="form-group">
+                    <label for="twitter">X (Twitter)</label>
+                    <input type="url" id="twitter" name="twitter" placeholder="https://x.com/..." value="{{ profile.twitter if profile else '' }}">
+                </div>
+                <div class="form-group">
+                    <label for="telegram">Telegram</label>
+                    <input type="url" id="telegram" name="telegram" placeholder="https://t.me/..." value="{{ profile.telegram if profile else '' }}">
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+        </div>
+
+        <div class="card card-center qr-card">
+            <h3>Your Public Profile</h3>
+            <p>Share this link with your audience:</p>
+            <a href="{{ public_url }}" target="_blank" class="public-link">{{ public_url }}</a>
+            
+            <h4>Your QR Code</h4>
+            <img src="data:image/png;base64,{{ qr_code }}" alt="QR Code" class="qr-code-img">
+            <a href="data:image/png;base64,{{ qr_code }}" download="yourlink_qr.png" class="btn">Download QR Code</a>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% block title %}Welcome{% endblock %}
+
+{% block content %}
+    <div class="card card-center">
+        <h1>Welcome to YourLink</h1>
+        <p>Your one page for all your links.</p>
+        <div class="button-group">
+            <a href="{{ url_for('signup') }}" class="btn btn-primary">Sign Up</a>
+            <a href="{{ url_for('login') }}" class="btn">Login</a>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends "layout.html" %}
+{% block title %}{{ profile.username }}'s Links{% endblock %}
+
+{# Define the background image URL in a Jinja variable #}
+{% if profile.profile_pic %}
+    {% set bg_image_url = "url(" ~ url_for('static', filename='uploads/' + profile.profile_pic) ~ ")" %}
+{% else %}
+    {% set bg_image_url = "linear-gradient(to right top, #6d327c, #485da6, #0083b8, #00a5ad, #12c28a)" %}
+{% endif %}
+
+{# This block adds the dynamic theme color and blurred background #}
+{% block head_style %}
+<style>
+    :root {
+        --theme-color: {{ profile.theme_color | default('#3498db') }};
+        /* Use the Jinja variable to set a CSS custom property */
+        --profile-background: {{ bg_image_url }};
+    }
+
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: -1;
+
+        /* Apply the background from our CSS custom property */
+        background-image: var(--profile-background);
+
+        background-size: cover;
+        background-position: center;
+        filter: blur(10px) brightness(0.8);
+        transform: scale(1.1);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <div class="profile-page">
+        {% if profile.profile_pic %}
+            <img src="{{ url_for('static', filename='uploads/' + profile.profile_pic) }}" alt="Profile Picture" class="profile-pic">
+        {% else %}
+            <div class="profile-pic-default">
+                <span>{{ profile.username[0] | upper }}</span>
+            </div>
+        {% endif %}
+
+        <h1 class="profile-username">@{{ profile.username }}</h1>
+        
+        {% if profile.bio %}
+            <p class="profile-bio">{{ profile.bio }}</p>
+        {% endif %}
+
+        <div class="profile-links">
+            {% if profile.linkedin %}
+                <a href="{{ profile.linkedin }}" class="link-btn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            {% endif %}
+            {% if profile.facebook %}
+                <a href="{{ profile.facebook }}" class="link-btn" target="_blank" rel="noopener noreferrer">Facebook</a>
+            {% endif %}
+            {% if profile.instagram %}
+                <a href="{{ profile.instagram }}" class="link-btn" target="_blank" rel="noopener noreferrer">Instagram</a>
+            {% endif %}
+            {% if profile.tiktok %}
+                <a href="{{ profile.tiktok }}" class="link-btn" target="_blank" rel="noopener noreferrer">TikTok</a>
+            {% endif %}
+            {% if profile.twitter %}
+                <a href="{{ profile.twitter }}" class="link-btn" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
+            {% endif %}
+            {% if profile.telegram %}
+                <a href="{{ profile.telegram }}" class="link-btn" target="_blank" rel="noopener noreferrer">Telegram</a>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
